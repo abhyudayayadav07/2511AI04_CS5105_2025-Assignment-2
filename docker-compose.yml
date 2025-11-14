@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  btp_mtp_allocator:
+    build: .
+    # Use 'restart: unless-stopped' to ensure the container comes back up on failure
+    restart: unless-stopped
+    ports:
+      # Map container port 8501 to host port 8501
+      - "8501:8501"
+    # Mount the current directory into the container. 
+    # This allows for logs (allocation.log) to be accessible on the host.
+    volumes:
+      - .:/app
+    environment:
+      # Optional: set PYTHONUNBUFFERED for real-time log streaming
+      - PYTHONUNBUFFERED=1
